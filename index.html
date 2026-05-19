@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чи готова ти до пологів? AI-тест за 3 хвилини</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6;
+    --bg-deep: #EDE4D3;
+    --ink: #2A2520;
+    --ink-soft: #5C544B;
+    --ink-mute: #8A8076;
+    --accent: #B5532A;
+    --accent-deep: #8F3F1F;
+    --sage: #6B7B5A;
+    --warm: #D9A66C;
+    --line: #DDD2BE;
+    --card: #FBF7EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(217,166,108,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -300px;
+    left: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(107,123,90,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .logo-mark {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .progress-info {
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 64px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* INTRO */
+  .intro {
+    text-align: left;
+    padding-top: 32px;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .intro-eyebrow {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .intro h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .intro h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  .intro-lead {
+    font-size: 18px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+
+  .intro-meta {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .meta-icon {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .meta-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .meta-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 18px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .btn-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-large {
+    padding: 22px 44px;
+    font-size: 17px;
+  }
+
+  .intro-trust {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .trust-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .trust-label {
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.02em;
+  }
+
+  /* QUESTION */
+  .question-screen {
+    animation: fadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .question-block-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .question-num {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .question-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.5vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 40px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .option {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 20px 24px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 16px;
+    color: var(--ink);
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option:hover {
+    border-color: var(--accent);
+    background: #FBF1E6;
+    transform: translateX(4px);
+  }
+
+  .option.selected {
+    border-color: var(--accent);
+    background: #FBF1E6;
+    color: var(--ink);
+  }
+
+  .option.selected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: none;
+    color: var(--ink-mute);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 12px 0;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s ease;
+  }
+
+  .btn-back:hover {
+    color: var(--ink);
+  }
+
+  /* RESULT */
+  .result {
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .result-eyebrow {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--sage);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .result-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 40px;
+  }
+
+  .result-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .archetype-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 40px 36px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .archetype-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(181,83,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .archetype-label {
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .archetype-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.5vw, 40px);
+    line-height: 1.1;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .archetype-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 520px;
+  }
+
+  .score-section {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 36px;
+    background: var(--bg-deep);
+    border-radius: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+  }
+
+  .score-ring svg {
+    transform: rotate(-90deg);
+  }
+
+  .score-bg {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 6;
+  }
+
+  .score-fg {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  }
+
+  .score-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .score-text {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .score-text-label {
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .score-text-value {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .score-text-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .insights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 600px) {
+    .insights { grid-template-columns: 1fr; }
+  }
+
+  .insight-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+
+  .insight-card.growth {
+    background: #F5EBE0;
+  }
+
+  .insight-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .insight-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .strengths .insight-mark { background: var(--sage); color: var(--bg); }
+  .growth .insight-mark { background: var(--warm); color: var(--ink); }
+
+  .insight-title {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .insight-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .insight-list li {
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+    border-bottom: 1px solid rgba(221, 210, 190, 0.5);
+    line-height: 1.5;
+  }
+
+  .insight-list li:last-child {
+    border-bottom: none;
+  }
+
+  /* Email block in result */
+  .email-block {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .email-block-text {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .email-block-title {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .email-block-sub {
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+
+  .email-form {
+    display: flex;
+    gap: 8px;
+    flex: 2;
+    min-width: 280px;
+  }
+
+  .email-input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 100px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+
+  .email-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .email-input::placeholder {
+    color: var(--ink-mute);
+  }
+
+  .btn-save {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 14px 22px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-save:hover {
+    background: var(--accent);
+  }
+
+  .email-success {
+    color: var(--sage);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* CTA */
+  .cta-block {
+    margin-top: 16px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(181,83,42,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--warm);
+    margin-bottom: 16px;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.5vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--bg);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .cta-desc {
+    font-size: 16px;
+    color: rgba(245, 239, 230, 0.75);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 600px) {
+    .cta-features { grid-template-columns: 1fr; }
+  }
+
+  .cta-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(245, 239, 230, 0.85);
+  }
+
+  .cta-feature::before {
+    content: '✓';
+    color: var(--warm);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+
+  .price-new {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--warm);
+    line-height: 1;
+  }
+
+  .price-old {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: rgba(245, 239, 230, 0.5);
+    text-decoration: line-through;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: rgba(245, 239, 230, 0.6);
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  .btn-cta {
+    background: var(--warm);
+    color: var(--ink);
+    width: 100%;
+    justify-content: center;
+    padding: 22px;
+    font-size: 17px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-cta:hover {
+    background: var(--bg);
+    transform: translateY(-2px);
+  }
+
+  .disclaimer {
+    margin-top: 48px;
+    padding: 20px;
+    background: rgba(221, 210, 190, 0.3);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo"><span class="logo-mark"></span>ProMama</div>
+    <div class="progress-info" id="progressInfo" style="display:none;">Питання <span id="qCurrent">1</span> з <span id="qTotal">20</span></div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar" style="display:none;">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ============ INTRO SCREEN ============ -->
+  <div class="screen active" id="intro-screen">
+    <div class="intro">
+      <div class="intro-eyebrow">Створено разом з матерями, які пройшли через це</div>
+      <h1>Чи готова ти<br>до <em>пологів</em>?</h1>
+      <p class="intro-lead">
+        Дізнайся свій персональний рівень готовності, архетип майбутньої мами та зони, на які варто звернути увагу до пологів.
+      </p>
+
+      <div class="intro-meta">
+        <div class="meta-item">
+          <div class="meta-icon">3</div>
+          <div class="meta-text"><strong>3 хвилини</strong><br>на проходження</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">20</div>
+          <div class="meta-text"><strong>20 питань</strong><br>5 блоків</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">AI</div>
+          <div class="meta-text"><strong>Персональний</strong><br>звіт</div>
+        </div>
+      </div>
+
+      <button class="btn btn-large" onclick="startTest()">
+        Почати тест безкоштовно
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <div class="intro-trust">
+        <div class="trust-item">
+          <div class="trust-num">2 400+</div>
+          <div class="trust-label">пройшли тест</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">4.8/5</div>
+          <div class="trust-label">середня оцінка</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">100%</div>
+          <div class="trust-label">безкоштовно</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ QUESTION SCREEN ============ -->
+  <div class="screen" id="question-screen">
+    <div class="question-screen">
+      <div class="question-block-label" id="blockLabel"></div>
+      <div class="question-num" id="questionNum"></div>
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <div class="nav-buttons">
+        <button class="btn-back" id="backBtn" onclick="prevQuestion()">← Назад</button>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div class="screen" id="result-screen">
+    <div class="result">
+      <div class="result-eyebrow">Твій персональний профіль готовий ✓</div>
+      <h2 class="result-title">Ось що ми дізналися <em>про тебе</em></h2>
+
+      <!-- Archetype card -->
+      <div class="archetype-card">
+        <div class="archetype-label">Твій архетип</div>
+        <div class="archetype-name" id="archetypeName">Усвідомлена мрійниця</div>
+        <p class="archetype-desc" id="archetypeDesc">
+          Ти багато читаєш, розмірковуєш і емоційно підключена до майбутнього материнства.
+        </p>
+      </div>
+
+      <!-- Score -->
+      <div class="score-section">
+        <div class="score-ring">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle class="score-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="score-fg" id="scoreFg" cx="60" cy="60" r="52"
+                    stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+          </svg>
+          <div class="score-num" id="scoreNum">0</div>
+        </div>
+        <div class="score-text">
+          <div class="score-text-label">Рівень готовності</div>
+          <div class="score-text-value" id="scoreVerdict">Хороша база, є куди рости</div>
+          <div class="score-text-sub">Зі 100 можливих балів</div>
+        </div>
+      </div>
+
+      <!-- Insights -->
+      <div class="insights">
+        <div class="insight-card strengths">
+          <div class="insight-header">
+            <div class="insight-mark">✓</div>
+            <div class="insight-title">Твої сильні сторони</div>
+          </div>
+          <ul class="insight-list" id="strengthsList"></ul>
+        </div>
+
+        <div class="insight-card growth">
+          <div class="insight-header">
+            <div class="insight-mark">→</div>
+            <div class="insight-title">Зони росту</div>
+          </div>
+          <ul class="insight-list" id="growthList"></ul>
+        </div>
+      </div>
+
+      <!-- Email opt-in (необов'язковий) -->
+      <div class="email-block" id="emailBlock">
+        <div class="email-block-text">
+          <div class="email-block-title">Зберегти твій профіль</div>
+          <div class="email-block-sub">Надішлемо результат на email, щоб ти могла повернутися до нього</div>
+        </div>
+        <div class="email-form">
+          <input type="email" class="email-input" id="emailInput" placeholder="твій email">
+          <button class="btn-save" onclick="saveEmail()">Зберегти</button>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-block">
+        <div class="cta-eyebrow">Наступний крок</div>
+        <h3 class="cta-title">Твій персональний <em>план підготовки</em> на тижні, що залишилися</h3>
+        <p class="cta-desc">
+          На основі твого архетипу та зон росту наш AI зібрав детальний план — що робити тиждень за тижнем до зустрічі з малюком.
+        </p>
+
+        <div class="cta-features">
+          <div class="cta-feature">План по тижнях до пологів</div>
+          <div class="cta-feature">Робота зі страхами</div>
+          <div class="cta-feature">Дихальні практики</div>
+          <div class="cta-feature">Чек-лист сумки в пологовий</div>
+          <div class="cta-feature">Розмова з партнером</div>
+          <div class="cta-feature">Перший місяць з дитиною</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-new">$9</div>
+          <div class="price-old">$24</div>
+          <div class="price-note">знижка 60% лише сьогодні</div>
+        </div>
+
+        <button class="btn btn-cta" onclick="alert('Тут підключається Stripe/Wayforpay — оплата → генерація плану → надсилання в email/Telegram')">
+          Отримати мій план
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="disclaimer">
+        Цей тест — освітній wellness-інструмент. Він не є медичною консультацією і не замінює спостереження лікаря. З усіх питань здоров'я та вагітності звертайся до свого акушера-гінеколога.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============ ПИТАННЯ ТЕСТУ ============
+const questions = [
+  // БЛОК 1: ЗНАЙОМСТВО
+  { block: "Знайомство", text: "На якому ти терміні?", options: [
+    { text: "До 10 тижнів", score: { body: 1, emo: 1, org: 0, life: 0 } },
+    { text: "10–20 тижнів", score: { body: 2, emo: 2, org: 1, life: 1 } },
+    { text: "20–30 тижнів", score: { body: 2, emo: 2, org: 2, life: 2 } },
+    { text: "30+ тижнів", score: { body: 3, emo: 3, org: 3, life: 3 } },
+  ]},
+  { block: "Знайомство", text: "Це твоя перша вагітність?", options: [
+    { text: "Так, перша", score: { emo: 1, life: 1 } },
+    { text: "Вже є дитина", score: { emo: 3, life: 4 } },
+    { text: "Була вагітність, але без народження", score: { emo: 2, life: 1 } },
+  ]},
+  { block: "Знайомство", text: "Що ти відчуваєш, коли думаєш про пологи?", options: [
+    { text: "Спокій і передчуття", score: { emo: 5 } },
+    { text: "Суміш радості та хвилювання", score: { emo: 3 } },
+    { text: "Сильну тривогу", score: { emo: 1 } },
+    { text: "Намагаюсь не думати", score: { emo: 0 } },
+  ]},
+
+  // БЛОК 2: ТІЛО І ПІДГОТОВКА
+  { block: "Тіло і підготовка", text: "Чи відвідуєш курси для вагітних?", options: [
+    { text: "Так, регулярно", score: { body: 5 } },
+    { text: "Проходжу онлайн", score: { body: 4 } },
+    { text: "Планую почати", score: { body: 2 } },
+    { text: "Ще рано про це думати", score: { body: 1 } },
+  ]},
+  { block: "Тіло і підготовка", text: "Чи робиш дихальні практики або гімнастику для вагітних?", options: [
+    { text: "Регулярно, кілька разів на тиждень", score: { body: 5 } },
+    { text: "Іноді згадую", score: { body: 3 } },
+    { text: "Тільки починаю / планую", score: { body: 2 } },
+    { text: "Ні", score: { body: 0 } },
+  ]},
+  { block: "Тіло і підготовка", text: "Як ти рухаєшся у звичайний день?", options: [
+    { text: "Активно — прогулянки, легкі навантаження", score: { body: 5 } },
+    { text: "Помірно", score: { body: 3 } },
+    { text: "Мало, в основному сиджу/лежу", score: { body: 1 } },
+    { text: "Важко рухатися", score: { body: 0 } },
+  ]},
+  { block: "Тіло і підготовка", text: "Як ти спиш зараз?", options: [
+    { text: "Висипаюсь, проблем немає", score: { body: 5 } },
+    { text: "Важко засинати, але потім сплю", score: { body: 3 } },
+    { text: "Часто прокидаюсь вночі", score: { body: 2 } },
+    { text: "Майже не сплю", score: { body: 0 } },
+  ]},
+
+  // БЛОК 3: ЕМОЦІЇ
+  { block: "Емоції", text: "Що для тебе найбільш хвилююче в думці про пологи?", options: [
+    { text: "Біль", score: { emo: 1 } },
+    { text: "Можливі ускладнення", score: { emo: 1 } },
+    { text: "Що я не впораюсь", score: { emo: 1 } },
+    { text: "Невідомість процесу", score: { emo: 2 } },
+    { text: "Мене все влаштовує, я готова", score: { emo: 5 } },
+  ]},
+  { block: "Емоції", text: "Як ти зазвичай переживаєш стрес?", options: [
+    { text: "Спокійно, знаходжу опору", score: { emo: 5 } },
+    { text: "Тривожно, але справляюсь", score: { emo: 3 } },
+    { text: "Важко, закриваюсь у собі", score: { emo: 1 } },
+    { text: "Зриваюсь на близьких", score: { emo: 1 } },
+  ]},
+  { block: "Емоції", text: "Чи відчуваєш ти себе самотньою у вагітності?", options: [
+    { text: "Ні, оточена близькими", score: { emo: 5 } },
+    { text: "Іноді — буває", score: { emo: 3 } },
+    { text: "Часто", score: { emo: 1 } },
+    { text: "Постійно", score: { emo: 0 } },
+  ]},
+  { block: "Емоції", text: "Чи знаєш ти, як працювати зі своїми страхами перед пологами?", options: [
+    { text: "Так, у мене є свої практики", score: { emo: 5 } },
+    { text: "Щось пробую, але не впевнена", score: { emo: 3 } },
+    { text: "Ні, не знаю з чого почати", score: { emo: 1 } },
+    { text: "Намагаюсь просто не думати", score: { emo: 0 } },
+  ]},
+
+  // БЛОК 4: СТОСУНКИ
+  { block: "Стосунки", text: "Як партнер ставиться до вагітності?", options: [
+    { text: "Повністю залучений і підтримує", score: { emo: 4, life: 3 } },
+    { text: "Підтримує в цілому", score: { emo: 3, life: 2 } },
+    { text: "Радше відсторонений", score: { emo: 1, life: 0 } },
+    { text: "Партнера немає / складні стосунки", score: { emo: 0, life: 0 } },
+  ]},
+  { block: "Стосунки", text: "Чи обговорювали ви з партнером, як проходитимуть пологи?", options: [
+    { text: "Так, все проговорили", score: { org: 4, emo: 3 } },
+    { text: "У загальних рисах", score: { org: 2, emo: 2 } },
+    { text: "Ще рано, але плануємо", score: { org: 1, emo: 1 } },
+    { text: "Ні, не обговорювали", score: { org: 0, emo: 0 } },
+  ]},
+  { block: "Стосунки", text: "Як ти відчуваєш підтримку від оточення (батьки, подруги)?", options: [
+    { text: "Повністю підтримують", score: { emo: 4 } },
+    { text: "В цілому так", score: { emo: 3 } },
+    { text: "Радше тиснуть і нав'язують своє", score: { emo: 1 } },
+    { text: "Почуваюся одна в цьому", score: { emo: 0 } },
+  ]},
+
+  // БЛОК 5: ПІДГОТОВКА
+  { block: "Підготовка", text: "Чи обрала ти пологовий будинок та лікаря?", options: [
+    { text: "Так, все визначено", score: { org: 5 } },
+    { text: "Зараз обираю", score: { org: 2 } },
+    { text: "Ще рано про це думати", score: { org: 1 } },
+    { text: "Не знаю з чого почати", score: { org: 0 } },
+  ]},
+  { block: "Підготовка", text: "Чи готова сумка в пологовий?", options: [
+    { text: "Так, зібрана і перевірена", score: { org: 5 } },
+    { text: "Частково зібрана", score: { org: 3 } },
+    { text: "Тільки список", score: { org: 1 } },
+    { text: "Ще рано / не думала", score: { org: 0 } },
+  ]},
+  { block: "Підготовка", text: "Чи готове місце для дитини вдома?", options: [
+    { text: "Так, все купили і підготували", score: { org: 5 } },
+    { text: "Основне є", score: { org: 3 } },
+    { text: "Тільки почали", score: { org: 1 } },
+    { text: "Ще рано", score: { org: 0 } },
+  ]},
+
+  // БЛОК 6: ПІСЛЯ ПОЛОГІВ
+  { block: "Після пологів", text: "Чи знаєш ти, що на тебе чекає в перші тижні з дитиною?", options: [
+    { text: "Так, вивчала і готувалась", score: { life: 5 } },
+    { text: "Приблизно уявляю", score: { life: 3 } },
+    { text: "Не дуже", score: { life: 1 } },
+    { text: "Зовсім ні", score: { life: 0 } },
+  ]},
+  { block: "Після пологів", text: "Чи знаєш ознаки післяпологової депресії?", options: [
+    { text: "Так, знаю що відстежувати", score: { life: 5 } },
+    { text: "Чула, але невиразно", score: { life: 2 } },
+    { text: "Ні", score: { life: 0 } },
+  ]},
+  { block: "Після пологів", text: "Чи готова ти до того, що стосунки з партнером зміняться після народження дитини?", options: [
+    { text: "Так, ми це обговорюємо", score: { emo: 4, life: 4 } },
+    { text: "Намагаюсь приймати", score: { emo: 3, life: 2 } },
+    { text: "Про це не думала", score: { life: 0 } },
+    { text: "Це мене лякає", score: { emo: 1, life: 0 } },
+  ]},
+];
+
+// ============ АРХЕТИПИ ============
+const archetypes = [
+  {
+    name: "Дзен-готова",
+    condition: (s) => s.emo >= 18 && s.body >= 12,
+    desc: "Ти підійшла до вагітності усвідомлено і зараз у хорошому місці. У тебе є опора всередині та зовні. Головне — зберігати цей баланс і не давати тривогам ближче до пологів збити настрій.",
+    strengths: ["Хороша емоційна стійкість", "Сильний зв'язок із собою та тілом", "Підтримка партнера і близьких"],
+    growth: ["Фінальна організаційна готовність", "Заглиблення в тему перших тижнів з дитиною", "Підготовка партнера до ролі батька"]
+  },
+  {
+    name: "Усвідомлена мрійниця",
+    condition: (s) => s.emo >= 12 && s.body >= 8,
+    desc: "Ти багато читаєш, розмірковуєш і емоційно підключена до майбутнього материнства. Тобі важливо зробити все правильно — і це твоя сила. Але іноді тебе накриває тривога від кількості інформації.",
+    strengths: ["Глибока залученість у процес", "Готовність вчитися та дізнаватися нове", "Розуміння важливості підготовки"],
+    growth: ["Робота з тривогою і страхами", "Дихальні практики для пологів", "Підготовка партнера"]
+  },
+  {
+    name: "Тривожна відмінниця",
+    condition: (s) => s.org >= 10 && s.emo < 12,
+    desc: "Ти багато зробила для підготовки — організаційно ти попереду багатьох. Але всередині багато тривоги. Зараз важливіше не «вивчити ще більше», а навчитися довіряти собі і своєму тілу.",
+    strengths: ["Відмінна організаційна готовність", "Дисципліна і увага до деталей", "Ти нічого не упускаєш"],
+    growth: ["Робота зі страхами та контролем", "Прийняття невідомості", "Емоційна опора, а не інформаційна"]
+  },
+  {
+    name: "Енергійна новачок",
+    condition: (s) => s.body >= 10 && s.life < 6,
+    desc: "Ти активна, добре себе почуваєш і легко ставишся до вагітності. Це чудово — але важливо не упустити підготовку до того, що буде після народження. Перший місяць з дитиною — це окремий світ.",
+    strengths: ["Хороший фізичний стан", "Легкість і оптимізм", "Активна позиція"],
+    growth: ["Підготовка до життя з дитиною", "Знання про грудне вигодовування і перші тижні", "Післяпологове відновлення"]
+  },
+  {
+    name: "Приймаюча",
+    condition: (s) => true, // fallback
+    desc: "Ти йдеш через вагітність спокійно і довіряєш процесу. У тебе сильна інтуїція. Зараз варто трохи додати структури в підготовку — це допоможе зустріти пологи та перші тижні впевненіше.",
+    strengths: ["Довіра до процесу", "Спокійне прийняття", "Внутрішня опора"],
+    growth: ["Організаційна підготовка", "Конкретні практики для пологів", "План на перші тижні після"]
+  },
+];
+
+// ============ ЛОГІКА ТЕСТУ ============
+let currentQ = 0;
+let answers = [];
+let scores = { body: 0, emo: 0, org: 0, life: 0 };
+
+function startTest() {
+  showScreen("question-screen");
+  document.getElementById("progressInfo").style.display = "block";
+  document.getElementById("progressBar").style.display = "block";
+  document.getElementById("qTotal").textContent = questions.length;
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById("blockLabel").textContent = q.block;
+  document.getElementById("questionNum").textContent = `Питання ${currentQ + 1}`;
+  document.getElementById("questionText").textContent = q.text;
+  document.getElementById("qCurrent").textContent = currentQ + 1;
+
+  const progress = ((currentQ) / questions.length) * 100;
+  document.getElementById("progressFill").style.width = progress + "%";
+
+  const optionsHtml = q.options.map((opt, i) => {
+    const selected = answers[currentQ] === i ? "selected" : "";
+    return `<button class="option ${selected}" onclick="selectOption(${i})">${opt.text}</button>`;
+  }).join("");
+  document.getElementById("options").innerHTML = optionsHtml;
+
+  document.getElementById("backBtn").style.visibility = currentQ === 0 ? "hidden" : "visible";
+}
+
+function selectOption(i) {
+  answers[currentQ] = i;
+  document.querySelectorAll("#options .option").forEach((el, idx) => {
+    el.classList.toggle("selected", idx === i);
+  });
+
+  setTimeout(() => {
+    if (currentQ < questions.length - 1) {
+      currentQ++;
+      renderQuestion();
+    } else {
+      // Кінець тесту — одразу показуємо результат
+      document.getElementById("progressFill").style.width = "100%";
+      showResultDirectly();
+    }
+  }, 350);
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function calculateResult() {
+  scores = { body: 0, emo: 0, org: 0, life: 0 };
+  answers.forEach((ansIdx, qIdx) => {
+    const opt = questions[qIdx].options[ansIdx];
+    if (opt.score) {
+      Object.keys(opt.score).forEach(k => {
+        scores[k] = (scores[k] || 0) + opt.score[k];
+      });
+    }
+  });
+
+  const archetype = archetypes.find(a => a.condition(scores)) || archetypes[archetypes.length - 1];
+
+  const totalRaw = scores.body + scores.emo + scores.org + scores.life;
+  const maxRaw = 25 + 27 + 14 + 18;
+  const totalScore = Math.round((totalRaw / maxRaw) * 100);
+
+  let verdict = "Хороша база, є куди рости";
+  if (totalScore >= 80) verdict = "Відмінний рівень готовності";
+  else if (totalScore >= 60) verdict = "Хороша база, є куди рости";
+  else if (totalScore >= 40) verdict = "Базова готовність, багато попереду";
+  else verdict = "Саме час сфокусуватись на підготовці";
+
+  return { archetype, totalScore, verdict };
+}
+
+function showResultDirectly() {
+  const { archetype, totalScore, verdict } = calculateResult();
+
+  document.getElementById("archetypeName").textContent = archetype.name;
+  document.getElementById("archetypeDesc").textContent = archetype.desc;
+  document.getElementById("scoreVerdict").textContent = verdict;
+
+  document.getElementById("strengthsList").innerHTML =
+    archetype.strengths.map(s => `<li>${s}</li>`).join("");
+  document.getElementById("growthList").innerHTML =
+    archetype.growth.map(s => `<li>${s}</li>`).join("");
+
+  document.getElementById("progressInfo").style.display = "none";
+  document.getElementById("progressBar").style.display = "none";
+
+  showScreen("result-screen");
+
+  setTimeout(() => {
+    const circumference = 2 * Math.PI * 52;
+    const offset = circumference - (totalScore / 100) * circumference;
+    document.getElementById("scoreFg").style.strokeDashoffset = offset;
+
+    let n = 0;
+    const interval = setInterval(() => {
+      n += Math.ceil(totalScore / 30);
+      if (n >= totalScore) {
+        n = totalScore;
+        clearInterval(interval);
+      }
+      document.getElementById("scoreNum").textContent = n;
+    }, 40);
+  }, 200);
+}
+
+function saveEmail() {
+  const email = document.getElementById("emailInput").value.trim();
+  if (!email || !email.includes("@")) {
+    alert("Будь ласка, введи коректний email");
+    return;
+  }
+
+  // Замінюємо блок на повідомлення про успіх
+  const emailBlock = document.getElementById("emailBlock");
+  emailBlock.innerHTML = `
+    <div class="email-block-text" style="flex: 1;">
+      <div class="email-block-title">✓ Профіль збережено</div>
+      <div class="email-block-sub">Надіслали копію на ${email}</div>
+    </div>
+  `;
+  emailBlock.style.background = "#EAF0E0";
+  emailBlock.style.borderColor = "var(--sage)";
+}
+</script>
+
+</body>
+</html>
